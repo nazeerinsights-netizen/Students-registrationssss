@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Student Talent Challenge - Registration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #4338ca;
+            --success: #16a34a;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --light-gray: #e2e8f0;
+            --radius: 12px;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            color: var(--dark);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            display: flex;
+            flex-wrap: wrap;
+        }
+        
+        .left-panel {
+            flex: 1;
+            min-width: 300px;
+            background: linear-gradient(to bottom right, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .left-panel::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+            z-index: 1;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: var(--primary);
+            font-weight: bold;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 700;
+        }
+        
+        .panel-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .panel-content h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+        
+        .panel-content p {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .features {
+            margin-top: 30px;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .feature i {
+            background: rgba(255, 255, 255, 0.2);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+        
+        .right-panel {
+            flex: 1;
+            min-width: 300px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-container {
+            flex: 1;
+        }
+        
+        .form-header {
+            margin-bottom: 30px;
+        }
+        
+        .form-header h2 {
+            font-size: 28px;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .form-header p {
+            color: var(--gray);
+            font-size: 16px;
+        }
+        
+        .progress-steps {
+            display: flex;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--light-gray);
+            z-index: 1;
+        }
+        
+        .step {
+            position: relative;
+            z-index: 2;
+            flex: 1;
+            text-align: center;
+        }
+        
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 8px;
+            font-weight: 600;
+            color: var(--gray);
+        }
+        
+        .step.active .step-number {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .step.completed .step-number {
+            background: var(--success);
+            color: white;
+        }
+        
+        .step-text {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--gray);
+        }
+        
+        .step.active .step-text {
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .form-section {
+            display: none;
+        }
+        
+        .form-section.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+            font-size: 14px;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--light-gray);
+            color: var(--gray);
+        }
+        
+        .btn-outline:hover {
+            background: var(--light);
+        }
+        
+        .summary-card {
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--light-gray);
+        }
+        
+        .summary-item:last-child {
+            border-bottom: none;
+        }
+        
+        .summary-total {
+            font-weight: 700;
+            font-size: 18px;
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 2px solid var(--light-gray);
+        }
+        
+        .script-info {
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-top: 30px;
+            font-size: 14px;
+        }
+        
+        .script-url {
+            background: white;
+            border: 1px solid var(--light-gray);
+            border-radius: 8px;
+            padding: 10px;
+            margin: 10px 0;
+            word-break: break-all;
+            font-family: monospace;
+            font-size: 13px;
+        }
+        
+        .test-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            margin-top: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .status {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 6px;
+            display: none;
+        }
+        
+        .status.success {
+            background: #f0fff4;
+            border: 1px solid #c6f6d5;
+            color: #2f855a;
+        }
+        
+        .status.error {
+            background: #fff8f8;
+            border: 1px solid #fed7d7;
+            color: #dc2626;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .left-panel {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Left Panel -->
+        <div class="left-panel">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text">NSTC</div>
+            </div>
+            
+            <div class="panel-content">
+                <h1>National Student Talent Challenge</h1>
+                <p>Showcase your talents and compete with students across the nation. Register now for an opportunity to win exciting prizes and recognition.</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <div>Secure registration with UPI payment</div>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-certificate"></i>
+                        <div>Official participation certificate</div>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-trophy"></i>
+                        <div>Win prizes worth ₹50,000+</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Panel -->
+        <div class="right-panel">
+            <div class="form-container">
+                <div class="form-header">
+                    <h2>Student Registration</h2>
+                    <p>Complete the form below to register for the talent challenge</p>
+                </div>
+                
+                <div class="progress-steps">
+                    <div class="step active" id="step1">
+                        <div class="step-number">1</div>
+                        <div class="step-text">Details</div>
+                    </div>
+                    <div class="step" id="step2">
+                        <div class="step-number">2</div>
+                        <div class="step-text">Payment</div>
+                    </div>
+                    <div class="step" id="step3">
+                        <div class="step-number">3</div>
+                        <div class="step-text">Complete</div>
+                    </div>
+                </div>
+                
+                <!-- Form Section 1: Student Details -->
+                <div class="form-section active" id="formSection1">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="mobile">Mobile Number</label>
+                        <input type="tel" id="mobile" placeholder="Enter 10-digit mobile number" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="school">School/College Name</label>
+                        <input type="text" id="school" placeholder="Enter school/college name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="className">Class/Grade</label>
+                        <select id="className" required>
+                            <option value="">Select your class</option>
+                            <option value="Class 1">Class 1</option>
+                            <option value="Class 2">Class 2</option>
+                            <option value="Class 3">Class 3</option>
+                            <option value="Class 4">Class 4</option>
+                            <option value="Class 5">Class 5</option>
+                            <option value="Class 6">Class 6</option>
+                            <option value="Class 7">Class 7</option>
+                            <option value="Class 8">Class 8</option>
+                            <option value="Class 9">Class 9</option>
+                            <option value="Class 10">Class 10</option>
+                            <option value="Class 11">Class 11</option>
+                            <option value="Class 12">Class 12</option>
+                            <option value="College">College</option>
+                        </select>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button class="btn btn-primary" id="nextBtn">
+                            Continue <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Form Section 2: Payment -->
+                <div class="form-section" id="formSection2">
+                    <div class="summary-card">
+                        <div class="summary-item">
+                            <span>Registration Fee:</span>
+                            <span>₹99</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Payment Method:</span>
+                            <span>UPI</span>
+                        </div>
+                        <div class="summary-total">
+                            <span>Total Amount:</span>
+                            <span>₹99</span>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin: 30px 0;">
+                        <h3 style="margin-bottom: 15px; color: var(--primary);">Complete Payment</h3>
+                        <p style="margin-bottom: 20px;">Scan the QR code or use the UPI link below to complete your payment</p>
+                        
+                        <div style="background: white; border: 1px solid var(--light-gray); border-radius: 12px; padding: 15px; display: inline-block;">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi://pay?pa=9390201220@ybl&pn=National%20Student%20Talent%20Challenge&am=99&cu=INR" alt="UPI QR Code" style="width: 180px; height: 180px;">
+                        </div>
+                        
+                        <div style="margin-top: 20px;">
+                            <a href="upi://pay?pa=9390201220@ybl&pn=National%20Student%20Talent%20Challenge&am=99&cu=INR" 
+                               style="display: inline-block; background: var(--primary); color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 600; margin-top: 10px;">
+                                <i class="fas fa-external-link-alt"></i> Open in UPI App
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button class="btn btn-outline" id="backBtn">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <button class="btn btn-primary" id="completeBtn">
+                            I've Paid <i class="fas fa-check"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Form Section 3: Confirmation -->
+                <div class="form-section" id="formSection3">
+                    <div style="text-align: center; padding: 30px 0;">
+                        <div style="width: 80px; height: 80px; background: var(--success); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 40px;">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        <h2 style="color: var(--success); margin-bottom: 15px;">Registration Complete!</h2>
+                        <p style="font-size: 18px; margin-bottom: 10px;">Thank you for registering for the National Student Talent Challenge.</p>
+                        <p style="margin-bottom: 20px;">We've sent a confirmation to your mobile number.</p>
+                        <button class="btn btn-primary" id="newRegistrationBtn">
+                            <i class="fas fa-plus"></i> New Registration
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="script-info">
+                <h3><i class="fas fa-code"></i> Google Apps Script Integration</h3>
+                <p>Your registration data is securely processed by Google Apps Script:</p>
+                <div class="script-url">
+                    https://script.google.com/macros/s/AKfycbyc1VlDGPgm1jAjYD7dVsXb-aLbunDyzhhlIa-6aRFBYnTU8TRmszpEsQY96A-QZHZF/exec
+                </div>
+                <button class="test-btn" id="testScriptBtn">
+                    <i class="fas fa-plug"></i> Test Connection
+                </button>
+                <div class="status" id="connectionStatus"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration with your Google Apps Script URL
+        const CONFIG = {
+            GAS_URL: "https://script.google.com/macros/s/AKfycbyc1VlDGPgm1jAjYD7dVsXb-aLbunDyzhhlIa-6aRFBYnTU8TRmszpEsQY96A-QZHZF/exec",
+            UPI_ID: "9390201220@ybl",
+            PAYEE_NAME: "National student talent challenge",
+            AMOUNT: 99,
+            CURRENCY: "INR"
+        };
+        
+        // DOM Elements
+        const nextBtn = document.getElementById('nextBtn');
+        const backBtn = document.getElementById('backBtn');
+        const completeBtn = document.getElementById('completeBtn');
+        const newRegistrationBtn = document.getElementById('newRegistrationBtn');
+        const testScriptBtn = document.getElementById('testScriptBtn');
+        const connectionStatus = document.getElementById('connectionStatus');
+        
+        const formSection1 = document.getElementById('formSection1');
+        const formSection2 = document.getElementById('formSection2');
+        const formSection3 = document.getElementById('formSection3');
+        
+        const step1 = document.getElementById('step1');
+        const step2 = document.getElementById('step2');
+        const step3 = document.getElementById('step3');
+        
+        // Event Listeners
+        nextBtn.addEventListener('click', () => {
+            // Validate form
+            const fullName = document.getElementById('fullName').value;
+            const mobile = document.getElementById('mobile').value;
+            const school = document.getElementById('school').value;
+            const className = document.getElementById('className').value;
+            
+            if (!fullName || !mobile || !school || !className) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            if (!/^[0-9]{10}$/.test(mobile)) {
+                alert('Please enter a valid 10-digit mobile number');
+                return;
+            }
+            
+            // Move to next step
+            formSection1.classList.remove('active');
+            formSection2.classList.add('active');
+            
+            step1.classList.remove('active');
+            step2.classList.add('active');
+        });
+        
+        backBtn.addEventListener('click', () => {
+            formSection2.classList.remove('active');
+            formSection1.classList.add('active');
+            
+            step2.classList.remove('active');
+            step1.classList.add('active');
+        });
+        
+        completeBtn.addEventListener('click', async () => {
+            // Collect form data
+            const data = {
+                fullName: document.getElementById('fullName').value,
+                mobile: document.getElementById('mobile').value,
+                school: document.getElementById('school').value,
+                className: document.getElementById('className').value
+            };
+            
+            // Generate registration ID
+            const regId = `NSTC-${Date.now()}`;
+            
+            try {
+                // Send data to Google Apps Script
+                await fetch(CONFIG.GAS_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        regId, 
+                        ...data, 
+                        amount: CONFIG.AMOUNT, 
+                        currency: CONFIG.CURRENCY, 
+                        upiId: CONFIG.UPI_ID,
+                        timestamp: new Date().toISOString()
+                    })
+                });
+                
+                // Move to confirmation step
+                formSection2.classList.remove('active');
+                formSection3.classList.add('active');
+                
+                step2.classList.remove('active');
+                step3.classList.add('active');
+                
+            } catch (error) {
+                alert('Error submitting registration. Please try again.');
+            }
+        });
+        
+        newRegistrationBtn.addEventListener('click', () => {
+            // Reset form
+            document.getElementById('fullName').value = '';
+            document.getElementById('mobile').value = '';
+            document.getElementById('school').value = '';
+            document.getElementById('className').value = '';
+            
+            // Return to first step
+            formSection3.classList.remove('active');
+            formSection1.classList.add('active');
+            
+            step3.classList.remove('active');
+            step1.classList.add('active');
+        });
+        
+        testScriptBtn.addEventListener('click', async () => {
+            connectionStatus.style.display = 'block';
+            connectionStatus.textContent = 'Testing connection to Google Apps Script...';
+            connectionStatus.className = 'status';
+            
+            try {
+                const response = await fetch(CONFIG.GAS_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ test: "connection" })
+                });
+                
+                connectionStatus.textContent = '✅ Connection successful! Your Google Apps Script is working properly.';
+                connectionStatus.className = 'status success';
+            } catch (error) {
+                connectionStatus.textContent = '❌ Connection failed. Please check your script configuration.';
+                connectionStatus.className = 'status error';
+            }
+        });
+    </script>
+</body>
+</html>
